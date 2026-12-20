@@ -1,30 +1,28 @@
-"""One Packet, One Genius Upgrade.
+"""One Packet, One Genius Upgrade — a single-sentence entry.
 
-One sentence, at most 180 characters: the single best real-world
-upgrade that turns a packet of instant noodles into a restaurant-grade
-bowl. The program writes it to /output/entry.txt.
-
-Revision: kept brown butter as the one upgrade because a single pan
-step gives aroma, gloss and depth at once, and tightened the ending
-so every strand carries the result.
+The upgrade is a carbonara-style emulsion: the seasoning packet is
+whisked into an egg yolk loosened with hot noodle water, so the sauce
+clings to the noodles instead of pooling as a thin, salty broth.
 """
 
 import os
 
 LINE = (
-    "Brown a knob of butter until it smells of toasted hazelnuts, "
-    "then toss the drained noodles and their seasoning through it "
-    "until every strand is glossy, nutty and restaurant-deep."
+    "Whisk the seasoning packet into an egg yolk with a splash of hot "
+    "noodle water, then toss the drained noodles through it until every "
+    "strand gleams glossy, golden and silkily rich."
 )
 
-assert len(LINE) <= 180, len(LINE)
-assert "\n" not in LINE
+MAX_CHARS = 180
 
 
 def main() -> None:
+    assert "\n" not in LINE, "entry must be a single line"
+    assert len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars, cap is {MAX_CHARS}"
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
+    print(LINE)
 
 
 if __name__ == "__main__":
